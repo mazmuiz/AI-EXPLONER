@@ -3,119 +3,98 @@ package com.tulipeni.examoverlay
 import android.app.Service
 import android.content.Intent
 import android.content.SharedPreferences
-import android.graphics.PixelFormat
+import android.graphics.Bitmap
 import android.os.IBinder
-import android.view.*
-import android.widget.Button
-import android.widget.TextView
 import kotlinx.coroutines.*
 
 class OverlayService : Service() {
 
-    private lateinit var windowManager: WindowManager
-    private lateinit var floatingView: View
-    private lateinit var answerText: TextView
+    private lateinit var floatingView: FloatingView
     private lateinit var prefs: SharedPreferences
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private var autoScanJob: Job? = null
+    private var isScanning = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         prefs = getSharedPreferences("examoverlay", MODE_PRIVATE)
-        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        floatingView = LayoutInflater.from(this).inflate(R.layout.floating_overlay, null)
 
-        val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-            PixelFormat.TRANSLUCENT
+        floatingView = FloatingView(
+            context = this,
+            onScan = { runScan() },
+            onAutoToggle = { enabled -> toggleAutoScan(enabled) },
+            onClose = { stopSelf() }
         )
-        params.gravity = Gravity.TOP or Gravity.START
-        params.x = 50
-        params.y = 200
+        floatingView.show()
+    }
 
-        windowManager.addView(floatingView, params)
-
-        answerText = floatingView.findViewById(R.id.answerText)
-        val dragHandle = floatingView.findViewById<TextView>(R.id.dragHandle)
-        val captureBtn = floatingView.findViewById<Button>(R.id.captureBtn)
-        val closeBtn = floatingView.findViewById<Button>(R.id.closeBtn)
-
-        dragHandle.setOnTouchListener(object : View.OnTouchListener {
-            private var initX = 0
-            private var initY = 0
-            private var touchX = 0f
-            private var touchY = 0f
-
-            override fun onTouch(v: View, event: MotionEvent): Boolean {
-                when (event.action) {
-                    MotionEvent.ACTION_DOWN -> {
-                        initX = params.x
-                        initY = params.y
-                        touchX = event.rawX
-                        touchY = event.rawY
-                        return true
-                    }
-                    MotionEvent.ACTION_MOVE -> {
-                        params.x = initX + (event.rawX - touchX).toInt()
-                        params.y = initY + (event.rawY - touchY).toInt()
-                        windowManager.updateViewLayout(floatingView, params)
-                        return true
-                    }
+    private fun toggleAutoScan(enabled: Boolean) {
+        if (enabled) {
+            autoScanJob = scope.launch {
+                while (isActive) {
+                    delay(6000) // Jeda 6 detik antar scan
+                    runScan()
                 }
-                return false
             }
-        })
-
-        captureBtn.setOnClickListener { runScan() }
-        closeBtn.setOnClickListener { stopSelf() }
+        } else {
+            autoScanJob?.cancel()
+        }
     }
 
     private fun runScan() {
-        answerText.text = "Scanning..."
+        if (isScanning) return
+        isScanning = true
+        
+        floatingView.setStatus("Scanning layar...")
         scope.launch {
-            val bitmap = withContext(Dispatchers.IO) {
+            floatingView.setVisible(false)
+            delay(150)
+            val bitmap: Bitmap? = withContext(Dispatchers.IO) {
                 ScreenCaptureService.instance?.captureScreen()
             }
+            floatingView.setVisible(true)
+
             if (bitmap == null) {
-                answerText.text = "Capture gagal. Pastikan izin screen capture aktif."
+                floatingView.setStatus("Capture gagal. Cek izin screen capture.")
+                isScanning = false
                 return@launch
             }
+
             val cropped = cropCenter(bitmap)
             val text = OcrHelper.extractText(cropped)
             if (text.isBlank()) {
-                answerText.text = "Tidak ada teks terdeteksi."
+                floatingView.setStatus("Tidak ada teks terbaca.")
+                isScanning = false
                 return@launch
             }
-            answerText.text = "Menganalisis..."
+
+            floatingView.setStatus("Menganalisis...\n\n[teks]\n$text")
             val answer = AiClient.answer(
                 prefs.getString("apiKey", "") ?: "",
                 prefs.getString("apiBase", "https://api.openai.com/v1") ?: "",
                 prefs.getString("model", "gpt-4o-mini") ?: "",
                 text
             )
-            answerText.text = answer
+            floatingView.setAnswer(answer)
+            isScanning = false
         }
     }
 
-    private fun cropCenter(src: android.graphics.Bitmap): android.graphics.Bitmap {
+    private fun cropCenter(src: Bitmap): Bitmap {
         val w = src.width
         val h = src.height
         val cw = (w * 0.9).toInt()
-        val ch = (h * 0.7).toInt()
+        val ch = (h * 0.72).toInt()
         val x = (w - cw) / 2
         val y = (h - ch) / 2
-        return android.graphics.Bitmap.createBitmap(src, x, y, cw, ch)
+        return Bitmap.createBitmap(src, x, y, cw, ch)
     }
 
     override fun onDestroy() {
         scope.cancel()
-        if (::floatingView.isInitialized) {
-            try { windowManager.removeView(floatingView) } catch (_: Exception) {}
-        }
+        floatingView.hide()
         super.onDestroy()
     }
 }

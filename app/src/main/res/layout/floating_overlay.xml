@@ -5,173 +5,183 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#1E1E1E"
+    android:background="#00000000"
     android:padding="8dp"
     android:elevation="24dp">
 
-    <!-- Header / Drag Handle -->
-    <TextView
-        android:id="@+id/dragHandle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="::  EXAM ASSIST"
-        android:textColor="#00FF00"
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        android:textStyle="bold"
-        android:padding="8dp"
-        android:background="#2A2A2A"
-        android:layout_marginBottom="8dp"/>
-
-    <!-- Kotak Jawaban (Bisa di-scroll) -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="280dp"
-        android:layout_height="160dp"
-        app:cardBackgroundColor="#111111"
-        app:cardCornerRadius="4dp"
-        app:strokeColor="#444444"
-        app:strokeWidth="2dp"
-        app:cardElevation="0dp"
-        android:layout_marginBottom="8dp">
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="8dp">
-
-            <TextView
-                android:id="@+id/answerText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#00FF00"
-                android:textSize="12sp"
-                android:fontFamily="monospace"
-                android:text="> Menunggu perintah..."/>
-        </ScrollView>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Tombol Jawab Soal Otomatis (Hijau) -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/captureBtn"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:text="[+] Jawab soal otomatis"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:fontFamily="monospace"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#4CAF50"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="1dp"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="8dp"/>
-
-    <!-- Tombol-Tombol Hiasan (Visual Only) -->
-    <com.google.android.material.button.MaterialButton
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:text="[✎] Jawaban diisi AI"
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#00BCD4"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="1dp"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="8dp"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:text="[✓] Auto nilai di atas KKM"
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#FFC107"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="1dp"
-        android:textColor="#000000"
-        android:layout_marginBottom="8dp"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:text="[i] Penjelasan lengkap"
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#2196F3"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="1dp"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="8dp"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:text="[T] Buka ChatGPT"
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#F44336"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="1dp"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="8dp"/>
-
-    <!-- Mode Samaran & Close -->
+    <!-- KOTAK MENU UTAMA -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/mainLayout"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
+        android:orientation="vertical"
+        android:background="#1E1E1E"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/dragHandle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=":: EXAM ASSIST"
+            android:textColor="#00FF00"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:padding="8dp"
+            android:background="#2A2A2A"
+            android:layout_marginBottom="8dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="280dp"
+            android:layout_height="160dp"
+            app:cardBackgroundColor="#111111"
+            app:cardCornerRadius="4dp"
+            app:strokeColor="#444444"
+            app:strokeWidth="2dp"
+            app:cardElevation="0dp"
+            android:layout_marginBottom="8dp">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/answerText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#00FF00"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:text="> Menunggu perintah..."/>
+            </ScrollView>
+        </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
-            android:layout_width="0dp"
-            android:layout_height="45dp"
-            android:layout_weight="1"
-            android:text="[👁] Mode samaran"
-            android:textSize="11sp"
+            android:id="@+id/captureBtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="[+] Jawab soal otomatis"
+            android:textSize="12sp"
+            android:textStyle="bold"
             android:fontFamily="monospace"
             app:cornerRadius="2dp"
-            app:backgroundTint="#9C27B0"
+            app:backgroundTint="#4CAF50"
             app:strokeColor="#FFFFFF"
             app:strokeWidth="1dp"
             android:textColor="#FFFFFF"
-            android:layout_marginEnd="8dp"/>
+            android:layout_marginBottom="8dp"/>
+
+        <!-- TOMBOL AUTO JAWAB -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/autoBtn"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:text="[✎] Auto Jawab (OFF)"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            app:cornerRadius="2dp"
+            app:backgroundTint="#00BCD4"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/closeBtn"
-            android:layout_width="50dp"
+            android:layout_width="match_parent"
             android:layout_height="45dp"
-            android:text="X"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:text="[✓] Auto nilai di atas KKM"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
             app:cornerRadius="2dp"
-            app:backgroundTint="#333333"
-            android:textColor="#FF5252"/>
+            app:backgroundTint="#FFC107"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            android:textColor="#000000"
+            android:layout_marginBottom="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:text="[i] Penjelasan lengkap"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            app:cornerRadius="2dp"
+            app:backgroundTint="#2196F3"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:text="[T] Buka ChatGPT"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            app:cornerRadius="2dp"
+            app:backgroundTint="#F44336"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <!-- TOMBOL MODE SAMARAN -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/stealthBtn"
+                android:layout_width="0dp"
+                android:layout_height="45dp"
+                android:layout_weight="1"
+                android:text="[👁] Mode samaran"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                app:cornerRadius="2dp"
+                app:backgroundTint="#9C27B0"
+                app:strokeColor="#FFFFFF"
+                app:strokeWidth="1dp"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/closeBtn"
+                android:layout_width="50dp"
+                android:layout_height="45dp"
+                android:text="X"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="2dp"
+                app:backgroundTint="#333333"
+                android:textColor="#FF5252"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/minimizeBtn"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:text="Sembunyikan Menu"
+            android:textSize="10sp"
+            app:cornerRadius="2dp"
+            app:backgroundTint="#444444"
+            android:textColor="#FFFFFF"/>
+
     </LinearLayout>
 
-    <!-- Minimize Button -->
+    <!-- TITIK SAMARAN (MUNCUL SAAT MODE MENGHILANG) -->
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/minimizeBtn"
-        android:layout_width="match_parent"
-        android:layout_height="35dp"
-        android:text="Sembunyikan Menu"
-        android:textSize="10sp"
-        app:cornerRadius="2dp"
-        app:backgroundTint="#444444"
-        android:textColor="#FFFFFF"/>
-
-    <!-- Developer Credit -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="DEVELOPER  @tulipeni"
-        android:textColor="#888888"
-        android:textSize="10sp"
-        android:fontFamily="monospace"
-        android:gravity="center"
-        android:paddingTop="8dp"/>
+        android:id="@+id/stealthDot"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text=""
+        app:cornerRadius="20dp"
+        app:backgroundTint="#55000000"
+        app:strokeColor="#00FF00"
+        app:strokeWidth="2dp"
+        android:visibility="gone"/>
 
 </LinearLayout>
