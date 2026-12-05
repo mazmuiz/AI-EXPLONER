@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ExamOverlay</string>
+    <string name="overlay_channel">overlay_channel</string>
+</resources>
