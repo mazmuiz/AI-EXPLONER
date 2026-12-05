@@ -24,7 +24,7 @@ class OverlayService : Service() {
         floatingView = FloatingView(
             context = this,
             onScan = { runScan() },
-            onAutoToggle = { enabled -> toggleAutoScan(enabled) },
+            onAutoToggle = { enabled: Boolean -> toggleAutoScan(enabled) },
             onClose = { stopSelf() }
         )
         floatingView.show()
